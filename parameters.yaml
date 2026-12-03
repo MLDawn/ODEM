@@ -19,7 +19,7 @@ priors:
     E_pi_x: [500] # expected noise precision
     sigma_lambda_x: [0.1, 0.5] # standard deviation for the lambda prior
 
-    E_pi_y: [10.0, 20.0, 50.0, 500, 5000, 12500, 25000] # --> results in C=[1/50, 1/25, 1/10, 1, 10, 25, 50]
+    E_pi_y: [500] #[10.0, 20.0, 50.0, 500, 5000, 12500, 25000] # --> results in C=[1/50, 1/25, 1/10, 1, 10, 25, 50]
     sigma_lambda_y: [0.1, 0.5]
 
 optimizer:
@@ -49,7 +49,7 @@ optimizer:
       t_0: 10
       gamma: 0.3
 
-    inter: [64, 128, 256, 512]
+    inter: [128] #[64, 128, 256, 512]
     beta: [ 0, 0.1, 0.2 ] # Exponential smoothing if 0, then no memory
 
   jitter: 1e-6 # Initial jitter value when dealing with non-positive definite Hessian of the joints in compute_covariance_posteriors.py
@@ -69,7 +69,7 @@ gp:
   #The time step used for solving the ODEs in GP
   dt: 0.1
   # Total time used to solve the ODEs in the GP
-  T: 10 # [For mean-fields this is in ms]
+  T: 100 # [For mean-fields this is in ms]
 
 gm:
   #The Flow Function for the State Dynamics Equation: ['lorenz', 'glv']
@@ -83,8 +83,8 @@ gm:
   # kx=ky+1 always holds!
 
   # Plus 1 the degree of non-linearity of the assumed GP
-  kx: 2
-  ky: 1
+  kx: 3
+  ky: 2
 
   # Observation noise characteristics
   noise:
